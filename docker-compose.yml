@@ -195,6 +195,7 @@ services:
       UPLOAD_SECRET: "${UPLOAD_SECRET}"
     volumes:
       - bot_data:/data
+      - ./nextjs/public/instagram:/app/public/instagram:ro
     networks:
       - internal
 

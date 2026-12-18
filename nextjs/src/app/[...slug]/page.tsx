@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { AdDisplay } from "@/components/AdDisplay"
+import { ProductShowcase } from "@/components/ProductShowcase"
 import { Comments } from "@/components/Comments"
 import { tagColor } from "@/lib/tagColors"
 import { ShareButtons } from "@/components/ShareButtons"
@@ -58,6 +59,8 @@ export default async function DynamicPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: post.html || "<p>İçerik bulunamadı.</p>" }}
         />
         <AdDisplay category="paragraf" className="mt-6 flex justify-center" />
+
+        <ProductShowcase />
 
         <div
           className="mt-12 rounded-xl p-6 text-white text-center"

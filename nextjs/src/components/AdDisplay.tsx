@@ -27,6 +27,36 @@ export async function AdDisplay({ category, className = "" }: Props) {
 
   if (campaigns.length === 0) return null
 
+  const isProductGrid = category === "urunler"
+
+  if (isProductGrid) {
+    return (
+      <div className={`grid grid-cols-1 md:grid-cols-3 gap-4 ${className}`}>
+        {campaigns.map(c => {
+          const imgUrl = c.bannerUrl || c.bannerMobileUrl
+          if (!imgUrl) return null
+          const image = (
+            <img
+              src={imgUrl}
+              alt={c.clientName || "Ürünümüz"}
+              className="block w-full h-auto transition duration-300 group-hover:scale-[1.02]"
+              loading="lazy"
+            />
+          )
+          return (
+            <div key={c.id} className="ad-banner overflow-hidden rounded-xl border border-white/10 bg-[#0f0f16] shadow-sm">
+              {c.linkUrl ? (
+                <a href={c.linkUrl} target="_blank" rel="noopener noreferrer" className="group block">
+                  {image}
+                </a>
+              ) : image}
+            </div>
+          )
+        })}
+      </div>
+    )
+  }
+
   return (
     <div className={`ad-container space-y-3 ${className}`}>
       {campaigns.map(c => {

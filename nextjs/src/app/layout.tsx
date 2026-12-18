@@ -1,15 +1,25 @@
 import type { Metadata } from "next"
+import Script from "next/script"
 import Link from "next/link"
 import "./globals.css"
 import { Navbar } from "@/components/ui/Navbar"
 import { SubscribeButton } from "@/components/SubscribeButton"
 import { getSiteSettings } from "@/lib/ghost"
+import { getServerLang } from "@/lib/i18n-server"
+import { getDictionary } from "@/lib/i18n"
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
   return {
     title: settings?.title || "GünYayla Haber",
     description: settings?.description || "Güncel haberler ve galeri",
+    icons: {
+      icon: [
+        { url: "/favicon.ico" },
+        { url: "/favicon.png", type: "image/png", sizes: "256x256" },
+      ],
+      apple: "/favicon.png",
+    },
   }
 }
 
@@ -29,6 +39,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const logo = settings?.logo || null
   const navigation = settings?.navigation || []
   const secondaryNav = settings?.secondary_navigation || []
+  const gaId = process.env.NEXT_PUBLIC_GA_ID
+  const lang = await getServerLang()
+  const dict = getDictionary(lang)
 
   const cssVars = {
     "--color-primary": accentColor,
@@ -38,9 +51,25 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   } as React.CSSProperties
 
   return (
-    <html lang="tr" style={cssVars}>
+    <html lang={lang} style={cssVars}>
       <body className="min-h-screen bg-[#050508] text-gray-100">
-        <Navbar siteTitle={siteTitle} logo={logo} navigation={navigation} />
+        {gaId ? (
+          <>
+            {/* Google tag (gtag.js) — GA4 */}
+            <Script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="beforeInteractive"
+            />
+            <Script id="ga4-init" strategy="beforeInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        ) : null}
+        <Navbar siteTitle={siteTitle} logo={logo} navigation={navigation} lang={lang} dict={dict.nav} />
         <main className="max-w-7xl mx-auto px-4 py-6">
           {children}
         </main>
@@ -52,7 +81,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <p className="text-xs text-gray-400 leading-relaxed">{siteDescription}</p>
               </div>
               <div>
-                <h3 className="text-sm font-bold text-gray-100 mb-3">Sayfalar</h3>
+                <h3 className="text-sm font-bold text-gray-100 mb-3">{dict.footer.pages}</h3>
                 <ul className="space-y-1.5">
                   {navigation.length > 0 ? navigation.map((item: any) => (
                     <li key={item.url}>
@@ -60,33 +89,43 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     </li>
                   )) : (
                     <>
-                      <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">Haberler</Link></li>
-                      <li><Link href="/koy" className="text-xs text-gray-400 hover:text-primary transition">Köy</Link></li>
-                      <li><Link href="/galeri" className="text-xs text-gray-400 hover:text-primary transition">Galeri</Link></li>
-                      <li><Link href="/haberler" className="text-xs text-gray-400 hover:text-primary transition">Tüm Haberler</Link></li>
-                      <li><Link href="/reklam" className="text-xs text-gray-400 hover:text-primary transition">Reklam</Link></li>
+                      <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.news}</Link></li>
+                      <li><Link href="/koy" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.village}</Link></li>
+                      <li><Link href="/galeri" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.gallery}</Link></li>
+                      <li><Link href="/haberler" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.allNews}</Link></li>
+                      <li><Link href="/reklam" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.advertise}</Link></li>
                     </>
                   )}
-                  <li><Link href="/haber-gonder" className="text-xs text-amber-400 hover:text-amber-300 transition">Haber Gönder</Link></li>
+                  <li><Link href="/haber-gonder" className="text-xs text-amber-400 hover:text-amber-300 transition">{dict.nav.sendNews}</Link></li>
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-bold text-gray-100 mb-3">Kategoriler</h3>
+                <h3 className="text-sm font-bold text-gray-100 mb-3">{dict.footer.categories}</h3>
                 <ul className="space-y-1.5">
-                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">Gündem</Link></li>
-                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">Spor</Link></li>
-                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">Ekonomi</Link></li>
+                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.agenda}</Link></li>
+                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.sports}</Link></li>
+                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.economy}</Link></li>
                 </ul>
               </div>
               <div>
-                <h3 className="text-sm font-bold text-gray-100 mb-3">Bülten</h3>
-                <p className="text-xs text-gray-400 mb-3">Haber bültenine abone ol, güncellemeleri kaçırma.</p>
+                <h3 className="text-sm font-bold text-gray-100 mb-3">{dict.footer.newsletter}</h3>
+                <p className="text-xs text-gray-400 mb-3">{dict.footer.newsletterDesc}</p>
                 <SubscribeButton />
+                <p className="mt-2 text-[11px] text-gray-500">
+                  <Link href="/abonelik-iptal" className="underline hover:text-primary">Bülten aboneliğinden çık</Link>
+                </p>
               </div>
             </div>
+            <div className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-white/5 pt-5 text-[11px] text-gray-500">
+              <Link href="/yasal/kvkk" className="hover:text-primary">KVKK Aydınlatma</Link>
+              <Link href="/yasal/gizlilik" className="hover:text-primary">Gizlilik ve Çerez</Link>
+              <Link href="/yasal/kullanim-kosullari" className="hover:text-primary">Kullanım Koşulları</Link>
+              <Link href="/yasal/iletisim" className="hover:text-primary">İletişim / Künye</Link>
+              <Link href="/abonelik-iptal" className="hover:text-primary">Abonelikten çık</Link>
+            </div>
             <div className="border-t border-white/5 pt-6 text-center text-xs text-gray-400">
-              © {new Date().getFullYear()} {siteTitle} — Tüm hakları saklıdır.
-              <span className="zk-design-credit" style={{ display: "inline-block", marginLeft: 8, opacity: 0.75 }}>Tasarım:{" "}<a href="https://zaferkaraca.net" target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>ZK</a></span>
+              © {new Date().getFullYear()} {siteTitle} — {dict.footer.rights}
+              <span className="zk-design-credit" style={{ display: "inline-block", marginLeft: 8, opacity: 0.85 }}>Made by{" "}<a href="https://zaferkaraca.net" target="_blank" rel="noopener" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>ZK · zaferkaraca.net</a></span>
             </div>
           </div>
         </footer>

@@ -15,6 +15,7 @@ const categoryOptions = [
   { value: "yan", label: "Yan" },
   { value: "sehir", label: "Şehir Markası" },
   { value: "diger", label: "Diğer" },
+  { value: "urunler", label: "Ürünlerimiz" },
 ]
 
 const dimensionPresets = [

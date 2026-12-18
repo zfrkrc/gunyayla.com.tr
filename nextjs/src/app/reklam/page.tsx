@@ -12,6 +12,7 @@ const categoryLabels: Record<string, string> = {
   yan: "Yan Reklamlar",
   sehir: "Şehir Markası",
   diger: "Diğer Reklamlar",
+  urunler: "Ürünlerimiz",
 }
 
 export default async function ReklamPage() {

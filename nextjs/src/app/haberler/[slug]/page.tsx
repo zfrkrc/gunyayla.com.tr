@@ -2,6 +2,7 @@ import { getPost, getSiteSettings } from "@/lib/ghost"
 import Image from "next/image"
 import Link from "next/link"
 import { AdDisplay } from "@/components/AdDisplay"
+import { ProductShowcase } from "@/components/ProductShowcase"
 import { tagColor } from "@/lib/tagColors"
 import { ShareButtons } from "@/components/ShareButtons"
 
@@ -99,6 +100,8 @@ export default async function PostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: post.html || "<p>İçerik bulunamadı.</p>" }}
       />
       <AdDisplay category="paragraf" className="mt-6 flex justify-center" />
+
+      <ProductShowcase />
 
       {/* Alt bilgi */}
       <div

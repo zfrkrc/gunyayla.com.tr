@@ -1,6 +1,6 @@
 import { getPage, getPost, getSiteSettings } from "@/lib/ghost"
-import { notFound } from "next/navigation"
-import Image from "next/image"
+import { notFound, permanentRedirect } from "next/navigation"
+import { NewsImage } from "@/components/NewsImage"
 import Link from "next/link"
 import { AdDisplay } from "@/components/AdDisplay"
 import { ProductShowcase } from "@/components/ProductShowcase"
@@ -19,6 +19,7 @@ export default async function DynamicPage({ params }: Props) {
   // Try news post first (preserves hash fragments for Ghost feedback/comment links)
   const post = await getPost(pageSlug)
   if (post) {
+    permanentRedirect(`/haberler/${encodeURIComponent(post.slug)}`)
     const settings = await getSiteSettings()
     const accentColor = settings?.accent_color || "#E8A020"
     const date = new Date(post.published_at).toLocaleDateString("tr-TR", {
@@ -29,7 +30,7 @@ export default async function DynamicPage({ params }: Props) {
       <article className="max-w-4xl mx-auto">
         {post.feature_image && (
           <div className="relative w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden mb-8 shadow-md">
-            <Image src={post.feature_image} alt={post.title} fill className="object-cover" priority />
+            <NewsImage src={post.feature_image} alt={post.title} fill className="object-cover" priority />
           </div>
         )}
 

@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    return [
+      { source: "/sitemap.xml", destination: "/api/sitemap/index" },
+      { source: "/sitemap-posts.xml", destination: "/api/sitemap/posts/1" },
+      { source: "/sitemap-posts-:page.xml", destination: "/api/sitemap/posts/:page" },
+    ]
+  },
   images: {
     remotePatterns: [
       { protocol: 'http',  hostname: '**' },

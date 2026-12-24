@@ -1,6 +1,6 @@
 import { getPost, getSiteSettings } from "@/lib/ghost"
-import Image from "next/image"
-import Link from "next/link"
+import { NewsImage } from "@/components/NewsImage"
+import { notFound } from "next/navigation"
 import { AdDisplay } from "@/components/AdDisplay"
 import { ProductShowcase } from "@/components/ProductShowcase"
 import { tagColor } from "@/lib/tagColors"
@@ -16,9 +16,11 @@ export async function generateMetadata({ params }: Props) {
   const post = await getPost(slug)
   if (!post) return { title: "Haber bulunamadı" }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://gunyayla.com.tr").replace(/\/+$/, "")
   return {
     title: post.meta_title || post.title,
     description: post.meta_description || post.excerpt,
+    alternates: { canonical: `${siteUrl}/haberler/${post.slug}` },
     openGraph: {
       title: post.og_title || post.meta_title || post.title,
       description: post.og_description || post.meta_description || post.excerpt,
@@ -33,14 +35,7 @@ export default async function PostPage({ params }: Props) {
   const settings = await getSiteSettings()
   const accentColor = settings?.accent_color || "#E8A020"
 
-  if (!post) {
-    return (
-      <div className="text-center py-32">
-        <h1 className="text-3xl font-bold text-gray-400 mb-4">Haber bulunamadı</h1>
-        <Link href="/" className="text-primary hover:underline text-sm">Anasayfaya dön</Link>
-      </div>
-    )
-  }
+  if (!post) notFound()
 
   const date = new Date(post.published_at).toLocaleDateString("tr-TR", {
     day: "numeric", month: "long", year: "numeric",
@@ -51,7 +46,7 @@ export default async function PostPage({ params }: Props) {
       {/* Kapak görseli */}
       {post.feature_image && (
         <div className="relative w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden mb-8 shadow-md">
-          <Image
+          <NewsImage
             src={post.feature_image}
             alt={post.title}
             fill

@@ -7,3 +7,5 @@ python3 "$ROOT/tools/instagram_feed.py"
 ssh -i "$KEY" -o StrictHostKeyChecking=no -o ConnectTimeout=10 root@172.16.16.40 \
   'mkdir -p /opt/gunyayla/nextjs/public/instagram && rm -f /opt/gunyayla/nextjs/public/instagram/*.jpg /opt/gunyayla/nextjs/public/instagram/feed.json'
 scp -i "$KEY" -o StrictHostKeyChecking=no "$ROOT/nextjs/public/instagram/"* "$REMOTE"
+ssh -i "$KEY" -o StrictHostKeyChecking=no -o ConnectTimeout=10 root@172.16.16.40 \
+  'cd /opt/gunyayla && docker compose restart nextjs >/dev/null'

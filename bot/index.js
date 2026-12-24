@@ -1,5 +1,6 @@
 import Parser from "rss-parser"
 import { createHmac } from "crypto"
+import mysql from "mysql2/promise"
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs"
 import { dirname } from "path"
 import { fileURLToPath } from "url"
@@ -65,17 +66,27 @@ function loadSources() {
   return defaults
 }
 
-function extractImage(item) {
-  if (item.image) return item.image
-  if (item.enclosure?.url && item.enclosure.type?.startsWith("image")) {
-    return item.enclosure.url
+function isUsableImageUrl(url) {
+  if (!url) return false
+  try {
+    const path = new URL(url).pathname
+    return /\.(jpe?g|png|webp|gif|avif)$/i.test(path)
+  } catch {
+    return false
   }
-  if (item.mediaContent?.$) return item.mediaContent.$.url
-  if (item.mediaThumbnail?.$) return item.mediaThumbnail.$.url
+}
+
+function extractImage(item) {
+  const candidates = [
+    item.image,
+    item.enclosure?.type?.startsWith("image") ? item.enclosure?.url : null,
+    item.mediaContent?.$?.url,
+    item.mediaThumbnail?.$?.url,
+  ]
   const content = item["content:encoded"] || item.content || ""
   const m = content.match(/<img[^>]+src=["']([^"']+)["']/i)
-  if (m) return m[1]
-  return null
+  if (m) candidates.push(m[1])
+  return candidates.find(isUsableImageUrl) || null
 }
 
 function ghostToken(key) {
@@ -215,12 +226,13 @@ async function findPostBySlug(slug) {
   return data.posts?.[0] || null
 }
 
-async function createPost(title, content, imageUrl, sourceName, sourceUrl) {
+async function createPost(title, content, imageUrl, sourceName, sourceUrl, slug) {
   const mobiledoc = buildMobiledoc(content, imageUrl, sourceUrl, sourceName)
 
   const body = {
     posts: [{
       title,
+      slug,
       mobiledoc,
       status: "published",
       visibility: "public",
@@ -244,7 +256,9 @@ async function createPost(title, content, imageUrl, sourceName, sourceUrl) {
     return null
   }
   const data = await res.json()
-  return data.posts?.[0]?.id || null
+  const postId = data.posts?.[0]?.id || null
+  await saveSourceUrl(postId, sourceUrl)
+  return postId
 }
 
 async function updatePost(postId, newTitle, newContent, newImageUrl, sourceName, sourceUrl) {
@@ -277,16 +291,62 @@ async function updatePost(postId, newTitle, newContent, newImageUrl, sourceName,
     }
     return false
   }
+  await saveSourceUrl(postId, sourceUrl)
   return true
 }
 
+const SLUG_STOP_WORDS = new Set([
+  "ve", "veya", "ile", "icin", "bir", "bu", "su", "o", "da", "de", "ta", "te",
+  "en", "cok", "daha", "ama", "fakat", "ancak", "ki", "mi", "mu", "ne", "nasil",
+  "neden", "nicin", "olan", "olarak", "gibi", "kadar", "sonra", "once",
+])
+
 function makeSlug(title) {
-  return title
+  const ascii = String(title || "")
+    .replace(/İ/g, "I")
     .toLowerCase()
-    .replace(/[^a-z0-9çğıöşü ]/g, "")
+    .replace(/ı/g, "i")
+    .replace(/ç/g, "c")
+    .replace(/ğ/g, "g")
+    .replace(/ö/g, "o")
+    .replace(/ş/g, "s")
+    .replace(/ü/g, "u")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]+/g, " ")
     .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 50)
+  const tokens = ascii.split(/\s+/).filter(Boolean)
+  const keywords = tokens.filter((t) => t.length > 1 && !SLUG_STOP_WORDS.has(t))
+  const chosen = (keywords.length ? keywords : tokens).slice(0, 7)
+  return chosen.join("-").slice(0, 80).replace(/-+$/g, "") || "haber"
+}
+
+let sourcePool = null
+
+function getSourcePool() {
+  if (!process.env.MYSQL_HOST) return null
+  if (!sourcePool) {
+    sourcePool = mysql.createPool({
+      host: process.env.MYSQL_HOST,
+      port: Number(process.env.MYSQL_PORT || 3306),
+      user: process.env.MYSQL_USER,
+      password: process.env.MYSQL_PASSWORD,
+      database: process.env.MYSQL_DATABASE,
+      waitForConnections: true,
+      connectionLimit: 2,
+    })
+  }
+  return sourcePool
+}
+
+async function saveSourceUrl(postId, sourceUrl) {
+  const pool = getSourcePool()
+  if (!pool || !postId || !sourceUrl) return
+  try {
+    await pool.execute("UPDATE posts SET source_url = ? WHERE id = ?", [sourceUrl, postId])
+  } catch (e) {
+    console.error(`  ⚠️ source_url yazılamadı: ${e.message}`)
+  }
 }
 
 function isBadSummary(text) {
@@ -354,8 +414,8 @@ async function run() {
         continue
       }
 
+      const slug = makeSlug(item.title)
       if (!prevState) {
-        const slug = makeSlug(item.title)
         const existing = await findPostBySlug(slug)
         if (existing) {
           console.log(`  ⏭ ${item.title?.slice(0, 60)}... (zaten var, ID kaydediliyor)`)
@@ -378,7 +438,7 @@ async function run() {
       }
       console.log(`    📝 İçerik: ${content.slice(0, 80)}...`)
 
-      const newPostId = await createPost(item.title, content, imageUrl, source.name, item.link)
+      const newPostId = await createPost(item.title, content, imageUrl, source.name, item.link, slug)
       if (newPostId) {
         state.processed[guid] = "created"
         if (!state.postIds) state.postIds = {}

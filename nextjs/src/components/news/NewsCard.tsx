@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import { NewsImage } from "@/components/NewsImage"
 import { tagColor } from "@/lib/tagColors"
 
 type Post = {
@@ -33,7 +33,7 @@ export function NewsCard({
         className="group relative block w-full h-[400px] md:h-[520px] rounded-2xl overflow-hidden shadow-lg"
       >
         {post.feature_image ? (
-          <Image
+          <NewsImage
             src={post.feature_image}
             alt={post.title}
             fill
@@ -75,7 +75,7 @@ export function NewsCard({
         className="group relative block h-52 md:h-64 rounded-xl overflow-hidden shadow-md"
       >
         {post.feature_image ? (
-          <Image
+          <NewsImage
             src={post.feature_image}
             alt={post.title}
             fill
@@ -107,7 +107,7 @@ export function NewsCard({
     >
       {post.feature_image && (
         <div className="relative h-44 overflow-hidden">
-          <Image
+          <NewsImage
             src={post.feature_image}
             alt={post.title}
             fill

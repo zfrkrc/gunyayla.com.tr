@@ -226,6 +226,11 @@ services:
       OLLAMA_MODEL: "gemma3:1b"
       SITE_URL: "https://gunyayla.com.tr"
       WHATSAPP_NOTIFY_URL: "http://whatsapp-bot:3000/notify"
+      MYSQL_HOST: "ghost_db"
+      MYSQL_PORT: "3306"
+      MYSQL_USER: "${MYSQL_USER}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE}"
     volumes:
       - bot_data:/data
     networks:

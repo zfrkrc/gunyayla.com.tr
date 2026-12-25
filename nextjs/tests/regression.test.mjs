@@ -107,6 +107,15 @@ test("hakkımızda sayfası 404 değil; ekosistem, ürün ve hizmetleri listeler
   assert.match(read("src/app/reklam/page.tsx"), /Hakkımızda &amp; Hizmetler/)
 })
 
+test("detay sayfası güncel proje mimarisini gösterir", () => {
+  assert.ok(existsSync(join(root, "src/app/detay/page.tsx")))
+  const page = read("src/app/detay/page.tsx")
+  for (const phrase of ["Proje Detayı", "Ghost 5", "Next.js 15", "Better Auth", "PostgreSQL", "MinIO", "Ollama", "RSS", "telif", "Copyright Gate", "zafer@zaferkaraca.net"]) {
+    assert.ok(page.includes(phrase), `${phrase} detay sayfasında olmalı`)
+  }
+  assert.match(read("src/app/api/sitemap/[...path]/route.ts"), /"\/detay"/)
+})
+
 test("i18n ve mevcut sayfalar korunmuş (regression)", () => {
   for (const p of ["src/lib/i18n.ts", "src/lib/i18n-server.ts", "src/locales/tr.json", "src/app/page.tsx", "src/app/koy/page.tsx", "src/app/galeri/page.tsx", "src/app/admin/comments/page.tsx"]) {
     assert.ok(existsSync(join(root, p)), `${p} korunmalı`)

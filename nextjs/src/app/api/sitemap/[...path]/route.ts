@@ -7,6 +7,7 @@ const PAGE_SIZE = 45000
 
 const STATIC_PATHS: string[] = [
   "/hakkimizda",
+  "/detay",
   "/haberler",
   "/kategori",
   ...["merkez","akdagmadeni","aydincik","bogazliyan","candir","cayiralan","cekerek","kadisehri","saraykent","sarikaya","sorgun","sefaatli","yenifakili","yerkoy"].map((d) => `/ilce/${d}`),

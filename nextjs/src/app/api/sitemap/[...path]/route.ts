@@ -8,6 +8,7 @@ const PAGE_SIZE = 45000
 const STATIC_PATHS: string[] = [
   "/hakkimizda",
   "/haberler",
+  "/kategori",
   ...["merkez","akdagmadeni","aydincik","bogazliyan","candir","cayiralan","cekerek","kadisehri","saraykent","sarikaya","sorgun","sefaatli","yenifakili","yerkoy"].map((d) => `/ilce/${d}`),
   ...["gundem","ilceler","koy","belediye-hizmetleri","tarim-hayvancilik","egitim","saglik","ekonomi","is-ilanlari","spor","kultur-sanat","ulasim","hava-durumu","elektrik-su-kesintileri","resmi-duyurular","afet-acil-durum"].map((c) => `/kategori/${c}`),
   "/yasal/kunye","/yasal/iletisim","/yasal/icerik-telif-politikasi","/yasal/gizlilik","/yasal/duzeltme-cevap-hakki","/yasal/icerik-kaldirma-talebi","/yasal/kvkk","/yasal/kullanim-kosullari",

@@ -6,6 +6,7 @@ import Image from "next/image"
 import { useState } from "react"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import type { Lang, Dictionary } from "@/lib/i18n"
+import { normalizeNavigation } from "@/lib/nav"
 
 export function Navbar({
   siteTitle,
@@ -23,6 +24,9 @@ export function Navbar({
   const { data: session } = useSession()
   const [open, setOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const navItems = navigation.length > 0
+    ? normalizeNavigation(navigation)
+    : [{ label: "Haberler", url: "/" }, { label: "Kategoriler", url: "/kategori" }, { label: "Hakkımızda", url: "/hakkimizda" }]
 
   return (
     <header className="bg-[#0f2238] border-b border-white/10 sticky top-0 z-40 shadow-sm">
@@ -37,24 +41,15 @@ export function Navbar({
 
         {/* Nav linkleri - masaüstü */}
         <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
-          {navigation.length > 0
-            ? navigation.map((item) => (
-                <Link
-                  key={item.url}
-                  href={item.url}
-                  className="px-3 py-2 text-gray-200 hover:text-white hover:bg-[#0f0f16]/10 rounded-lg transition"
-                >
-                  {item.label}
-                </Link>
-              ))
-            : (
-              <Link href="/" className="px-3 py-2 text-gray-200 hover:text-white hover:bg-[#0f0f16]/10 rounded-lg transition">
-                Haberler
-              </Link>
-            )}
-          <Link href="/hakkimizda" className="px-3 py-2 text-gray-200 hover:text-white hover:bg-[#0f0f16]/10 rounded-lg transition">
-            Hakkımızda
-          </Link>
+          {navItems.map((item) => (
+            <Link
+              key={item.url}
+              href={item.url}
+              className="px-3 py-2 text-gray-200 hover:text-white hover:bg-[#0f0f16]/10 rounded-lg transition"
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link href="/haber-gonder" className="px-3 py-2 text-amber-400 hover:text-amber-300 rounded-lg transition font-semibold">
             Haber Gönder
           </Link>
@@ -156,21 +151,16 @@ export function Navbar({
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0z" />
             </svg>
           </form>
-          {navigation.length > 0
-            ? navigation.map((item) => (
-                <Link
-                  key={item.url}
-                  href={item.url}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2 text-gray-300 hover:bg-primary-light rounded-lg text-sm font-medium"
-                >
-                  {item.label}
-                </Link>
-              ))
-            : (
-              <Link href="/" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-gray-300 hover:bg-primary-light rounded-lg text-sm font-medium">Haberler</Link>
-            )}
-          <Link href="/hakkimizda" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-gray-300 hover:bg-primary-light rounded-lg text-sm font-medium">Hakkımızda</Link>
+          {navItems.map((item) => (
+            <Link
+              key={item.url}
+              href={item.url}
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2 text-gray-300 hover:bg-primary-light rounded-lg text-sm font-medium"
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link href="/haber-gonder" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-amber-400 hover:bg-[#050508] rounded-lg text-sm font-semibold">Haber Gönder</Link>
           {session ? (
             <>

@@ -7,6 +7,7 @@ import { SubscribeButton } from "@/components/SubscribeButton"
 import { getSiteSettings } from "@/lib/ghost"
 import { getServerLang } from "@/lib/i18n-server"
 import { getDictionary } from "@/lib/i18n"
+import { normalizeNavigation } from "@/lib/nav"
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const accentColor = settings?.accent_color || "#E8A020"
   const logo = settings?.logo || null
   const navigation = settings?.navigation || []
+  const footerNav = normalizeNavigation(navigation)
   const secondaryNav = settings?.secondary_navigation || []
   const gaId = process.env.NEXT_PUBLIC_GA_ID
   const lang = await getServerLang()
@@ -87,7 +89,7 @@ gtag('config', '${gaId}');`}
               <div>
                 <h3 className="text-sm font-bold text-gray-100 mb-3">{dict.footer.pages}</h3>
                 <ul className="space-y-1.5">
-                  {navigation.length > 0 ? navigation.map((item: any) => (
+                  {navigation.length > 0 ? footerNav.map((item) => (
                     <li key={item.url}>
                       <Link href={item.url} className="text-xs text-gray-400 hover:text-primary transition">{item.label}</Link>
                     </li>
@@ -95,12 +97,12 @@ gtag('config', '${gaId}');`}
                     <>
                       <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.news}</Link></li>
                       <li><Link href="/koy" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.village}</Link></li>
-                      <li><Link href="/galeri" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.gallery}</Link></li>
+                      <li><Link href="/kategori" className="text-xs text-gray-400 hover:text-primary transition">Kategoriler</Link></li>
                       <li><Link href="/haberler" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.allNews}</Link></li>
                       <li><Link href="/reklam" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.advertise}</Link></li>
+                      <li><Link href="/hakkimizda" className="text-xs text-gray-400 hover:text-primary transition">Hakkımızda</Link></li>
                     </>
                   )}
-                  <li><Link href="/hakkimizda" className="text-xs text-gray-400 hover:text-primary transition">Hakkımızda</Link></li>
                   <li><Link href="/haber-gonder" className="text-xs text-amber-400 hover:text-amber-300 transition">{dict.nav.sendNews}</Link></li>
                 </ul>
               </div>

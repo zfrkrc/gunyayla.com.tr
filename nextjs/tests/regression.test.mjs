@@ -99,7 +99,9 @@ test("hakkımızda sayfası 404 değil; ekosistem, ürün ve hizmetleri listeler
     assert.ok(eco.includes(url), `${url} ekosistemde olmalı`)
   }
   assert.match(page, /canonical: `\$\{SITE_URL\}\/hakkimizda`/)
-  assert.match(read("src/components/ui/Navbar.tsx"), /href="\/hakkimizda"/)
+  assert.match(read("src/components/ui/Navbar.tsx"), /normalizeNavigation/)
+  assert.match(read("src/lib/nav.ts"), /"\/hakkimizda"/)
+  assert.match(read("src/lib/nav.ts"), /"Kategoriler", "\/kategori"/)
   assert.match(read("src/app/layout.tsx"), /href="\/hakkimizda"/)
   assert.match(read("src/app/api/sitemap/[...path]/route.ts"), /"\/hakkimizda"/)
   assert.match(read("src/app/reklam/page.tsx"), /Hakkımızda &amp; Hizmetler/)

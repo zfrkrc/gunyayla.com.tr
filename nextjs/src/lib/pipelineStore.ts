@@ -53,24 +53,54 @@ export function loadSources(): SourceConfig[] {
   const existing = (raw as any[]).map(normalizeSource)
   const byHost = new Map(defaults.map((d) => [hostKey(d.source_url), d]))
   const used = new Set<string>()
-  const merged = existing.map((ex, i) => {
+  const usedIds = new Set<string>()
+  const merged: SourceConfig[] = []
+  existing.forEach((ex, i) => {
     const h = hostKey(ex.source_url)
     const def = byHost.get(h)
     if (def) {
       used.add(h)
+      let item: SourceConfig
       if (legacy[i]) {
-        return normalizeSource({
+        item = normalizeSource({
           ...def, name: ex.name || def.name, source_url: ex.source_url || def.source_url,
           enabled: ex.enabled !== false ? def.enabled : false,
         })
+      } else {
+        item = { ...def, ...ex }
       }
-      return { ...def, ...ex }
+      if (usedIds.has(item.id)) item = { ...item, id: `${item.id}-${i + 1}` }
+      usedIds.add(item.id)
+      merged.push(item)
+      return
     }
-    return ex
+    if (legacy[i] && ex.source_url) {
+      const origin = h ? `https://${h}/` : ex.source_url
+      const base = `${h.replace(/[^a-z0-9]+/g, "-") || "source"}-${ex.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24)}`
+      let id = base
+      let n = 2
+      while (usedIds.has(id)) id = `${base}-${n++}`
+      usedIds.add(id)
+      merged.push(normalizeSource({
+        ...ex, id, source_url: origin, feed_url: ex.source_url,
+        source_type: h.includes("aa.com.tr") ? "news_agency" : "other",
+        scope: "national", trust_level: "medium", publish_mode: "link_only",
+        image_permission: "none", enabled: ex.enabled !== false,
+      }))
+      return
+    }
+    if (usedIds.has(ex.id)) ex = { ...ex, id: `${ex.id}-${i + 1}` }
+    usedIds.add(ex.id)
+    merged.push(ex)
   })
   for (const d of defaults) {
     const h = hostKey(d.source_url)
-    if (!used.has(h)) merged.push(d)
+    if (!used.has(h)) {
+      let item = d
+      if (usedIds.has(item.id)) item = { ...item, id: `${item.id}-${merged.length + 1}` }
+      usedIds.add(item.id)
+      merged.push(item)
+    }
   }
   try {
     writeFileSync(`${file}.bak-pre-v2`, JSON.stringify(raw, null, 2))

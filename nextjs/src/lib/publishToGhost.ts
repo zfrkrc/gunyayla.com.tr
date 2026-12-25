@@ -23,7 +23,7 @@ function buildMobiledoc({ summary, sourceName, sourceUrl, sourcePublishedAt, isL
   if (sourceUrl) {
     markups.push(["a", ["href", sourceUrl, "target", "_blank", "rel", "noopener noreferrer nofollow"]])
     const suffix = sourcePublishedAt ? ` (Kaynak tarihi: ${new Date(sourcePublishedAt).toLocaleDateString("tr-TR")})` : ""
-    sections.push([1, "p", [[0, [], 0, "📰 Kaynak: "], [0, [markups.length - 1], (sourceName || "Orijinal haber").length, sourceName || "Orijinal haber"], ...(suffix ? [[0, [], 0, suffix]] : [])]])
+    sections.push([1, "p", [[0, [], 0, "📰 Kaynak: "], [0, [markups.length - 1], 1, sourceName || "Orijinal haber"], ...(suffix ? [[0, [], 0, suffix]] : [])]])
   }
   if (!sections.length) sections.push([1, "p", [[0, [], 0, "İçerik bulunamadı."]]])
   return JSON.stringify({ version: "0.3.1", atoms: [], cards: [], markups, sections })

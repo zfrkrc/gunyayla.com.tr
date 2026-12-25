@@ -68,11 +68,11 @@ export default async function ReklamPage() {
             </p>
           </div>
           <div className="mt-4 md:mt-0 md:text-right space-y-1">
-            <a href="tel:+905529512629" className="block text-xl font-bold hover:text-blue-200 transition">
-              +90 (552) 951 26 29
+            <a href="tel:+905346636464" className="block text-xl font-bold hover:text-blue-200 transition">
+              +90 (534) 663 64 64
             </a>
-            <a href="mailto:info@gunyayla.com.tr" className="block text-sm text-blue-100 underline hover:text-white transition">
-              info@gunyayla.com.tr
+            <a href="mailto:zafer@zaferkaraca.net" className="block text-sm text-blue-100 underline hover:text-white transition">
+              zafer@zaferkaraca.net
             </a>
           </div>
         </div>
@@ -165,16 +165,16 @@ export default async function ReklamPage() {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="tel:+905529512629"
+            href="tel:+905346636464"
             className="bg-blue-600 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-blue-700 transition w-full sm:w-auto text-center"
           >
-            +90 (552) 951 26 29
+            +90 (534) 663 64 64
           </a>
           <a
-            href="mailto:info@gunyayla.com.tr"
+            href="mailto:zafer@zaferkaraca.net"
             className="bg-[#0f0f16] border border-white/10 text-gray-300 px-6 py-3 rounded-xl text-sm font-semibold hover:bg-[#050508] transition w-full sm:w-auto text-center"
           >
-            info@gunyayla.com.tr
+            zafer@zaferkaraca.net
           </a>
         </div>
       </div>

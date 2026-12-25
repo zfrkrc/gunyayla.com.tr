@@ -206,16 +206,16 @@ async function renderDetail(ad: any, tag: string) {
 
             <div className="border-t border-white/5 pt-4">
               <Link
-                href={`mailto:info@gunyayla.com.tr?subject=${encodeURIComponent("Reklam Talebi: " + ad.title)}`}
+                href={`mailto:zafer@zaferkaraca.net?subject=${encodeURIComponent("Reklam Talebi: " + ad.title)}`}
                 className="block w-full bg-blue-600 text-white text-center rounded-xl py-3 text-sm font-semibold hover:bg-blue-700 transition"
               >
                 Bu Alan İçin Teklif Al
               </Link>
               <a
-                href="tel:+905529512629"
+                href="tel:+905346636464"
                 className="block w-full bg-[#0f0f16] border border-white/10 text-center rounded-xl py-3 text-sm font-semibold text-gray-300 hover:bg-[#050508] transition mt-2"
               >
-                +90 (552) 951 26 29
+                +90 (534) 663 64 64
               </a>
             </div>
           </div>

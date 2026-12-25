@@ -75,8 +75,8 @@ export default function HakkimizdaPage() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "info@gunyayla.com.tr",
-      telephone: "+90 552 951 26 29",
+      email: "zafer@zaferkaraca.net",
+      telephone: "+90 534 663 64 64",
       areaServed: "TR",
       availableLanguage: ["Turkish"],
     },
@@ -233,11 +233,11 @@ export default function HakkimizdaPage() {
             <Link href="/reklam" className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white hover:opacity-90 transition">
               Reklam & İş Birliği
             </Link>
-            <a href="mailto:info@gunyayla.com.tr" className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-gray-100 hover:border-primary transition">
-              info@gunyayla.com.tr
+            <a href="mailto:zafer@zaferkaraca.net" className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-gray-100 hover:border-primary transition">
+              zafer@zaferkaraca.net
             </a>
-            <a href="tel:+905529512629" className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-gray-100 hover:border-primary transition">
-              +90 552 951 26 29
+            <a href="tel:+905346636464" className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-gray-100 hover:border-primary transition">
+              +90 534 663 64 64
             </a>
             <a href="https://zaferkaraca.net/teklif-sihirbazi" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-gray-100 hover:border-primary transition">
               Teklif Al ↗

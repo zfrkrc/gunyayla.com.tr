@@ -9,6 +9,7 @@ const CONTACT = {
   operator: 'Zafer Karaca (ZK)',
   address: 'İstanbul, Türkiye',
   email: 'zafer@zaferkaraca.net',
+  phone: '0534 663 64 64',
   updated: '18.12.2026',
 };
 
@@ -168,6 +169,7 @@ const PAGES: Record<string, LegalPageData> = {
           'Günyayla Haber Duyuru hizmetini işleten: Zafer Karaca (ZK)',
           'Adres: İstanbul, Türkiye',
           'E-posta: zafer@zaferkaraca.net',
+          'Telefon: 0534 663 64 64',
           'Web: https://gunyayla.com.tr',
         ],
       },
@@ -191,6 +193,7 @@ const PAGES: Record<string, LegalPageData> = {
           'GünYayla Haber (gunyayla.com.tr) hizmetini işleten: Zafer Karaca (ZK)',
           'Adres: İstanbul, Türkiye',
           'E-posta: zafer@zaferkaraca.net',
+          'Telefon: 0534 663 64 64',
           'Web: https://gunyayla.com.tr',
         ],
       },
@@ -387,7 +390,8 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
         ) : null}
         <div className="mt-10 border-t border-white/10 pt-5 text-xs text-gray-500">
           <strong className="text-gray-200">{CONTACT.operator}</strong> · {CONTACT.address} ·{' '}
-          <a href={`mailto:${CONTACT.email}`} className="text-primary underline">{CONTACT.email}</a>
+          <a href={`mailto:${CONTACT.email}`} className="text-primary underline">{CONTACT.email}</a> ·{' '}
+          <a href="tel:+905346636464" className="text-primary underline">{CONTACT.phone}</a>
         </div>
       </article>
     </div>

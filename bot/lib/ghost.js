@@ -32,7 +32,7 @@ export function buildMobiledoc({ paragraphs = [], sourceName, sourceUrl, sourceP
     const markupIndex = markups.length - 1
     sections.push([1, "p", [
       [0, [], 0, link.prefix || "📰 Kaynak: "],
-      [0, [markupIndex], link.text.length, link.text],
+      [0, [markupIndex], 1, link.text],
       ...(link.suffix ? [[0, [], 0, link.suffix]] : []),
     ]])
   }

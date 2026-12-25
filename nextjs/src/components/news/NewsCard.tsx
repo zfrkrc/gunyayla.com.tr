@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { NewsImage } from "@/components/NewsImage"
 import { tagColor } from "@/lib/tagColors"
+import { CategoryCover } from "@/components/CategoryCover"
 
 export type NewsCardPost = {
   id: string
@@ -30,15 +31,6 @@ function formatDate(value?: string | null) {
   const d = new Date(value)
   if (Number.isNaN(d.getTime())) return ""
   return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })
-}
-
-function RepresentativeVisual({ category, compact = false }: { category?: string; compact?: boolean }) {
-  return (
-    <div className={`absolute inset-0 bg-gradient-to-br from-slate-700 via-slate-800 to-slate-950 flex flex-col items-center justify-center ${compact ? "gap-0.5" : "gap-2"}`}>
-      <span className={`font-bold text-white/85 ${compact ? "text-xs" : "text-lg"}`}>{category || "GünYayla"}</span>
-      {!compact && <span className="text-[10px] uppercase tracking-wider text-white/45">Temsili görsel</span>}
-    </div>
-  )
 }
 
 function CardMeta({ post, light = false }: { post: NewsCardPost; light?: boolean }) {
@@ -111,7 +103,7 @@ export function NewsCard({
             priority
           />
         ) : (
-          <RepresentativeVisual category={post.category_name} />
+          <CategoryCover category={post.category} categoryName={post.category_name || post.tags?.[0]?.name} />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
@@ -146,7 +138,7 @@ export function NewsCard({
             className="object-cover group-hover:scale-105 transition duration-500"
           />
         ) : (
-          <RepresentativeVisual category={post.category_name} compact />
+          <CategoryCover category={post.category} categoryName={post.category_name || post.tags?.[0]?.name} compact />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5">
@@ -176,7 +168,7 @@ export function NewsCard({
             className="object-cover group-hover:scale-105 transition duration-500"
           />
         ) : (
-          <RepresentativeVisual category={post.category_name} />
+          <CategoryCover category={post.category} categoryName={post.category_name || post.tags?.[0]?.name} />
         )}
       </Link>
       <div className="p-4 flex-1 flex flex-col">

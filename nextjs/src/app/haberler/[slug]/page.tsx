@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { AdDisplay } from "@/components/AdDisplay"
 import { ProductShowcase } from "@/components/ProductShowcase"
 import { tagColor } from "@/lib/tagColors"
+import { CategoryCover } from "@/components/CategoryCover"
 import { ShareButtons } from "@/components/ShareButtons"
 import Link from "next/link"
 
@@ -100,7 +101,7 @@ export default async function PostPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {/* Kapak görseli */}
-      {post.feature_image && (
+      {post.feature_image ? (
         <div className="relative w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden mb-8 shadow-md">
           <NewsImage
             src={post.feature_image}
@@ -114,6 +115,10 @@ export default async function PostPage({ params }: Props) {
               Temsili görsel (AI)
             </span>
           )}
+        </div>
+      ) : (
+        <div className="relative w-full h-[220px] md:h-[320px] rounded-2xl overflow-hidden mb-8 shadow-md">
+          <CategoryCover category={post.category} categoryName={post.category_name || post.tags?.[0]?.name} />
         </div>
       )}
 

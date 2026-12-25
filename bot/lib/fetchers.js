@@ -297,13 +297,13 @@ export function extractDetail(html, url, source = {}) {
   return { title, content, source_published_at: date, image_url: imageUrl, author, url }
 }
 
-export async function fetchSourceItems(source, { cache = {}, fetchOptions = {}, knownUrls = new Set() } = {}) {
+export async function fetchSourceItems(source, { cache = {}, fetchOptions = {}, knownUrls = new Set(), maxItems = MAX_ITEMS_PER_SOURCE } = {}) {
   const items = []
   const errors = []
   const newCache = { ...cache }
   const urls = (source.fetch_method === "rss" ? [source.feed_url] : (source.list_urls || [])).filter(Boolean)
   if (!urls.length) throw new Error("Kaynak için taranacak URL yok")
-  const perUrlLimit = urls.length > 1 ? Math.ceil(MAX_ITEMS_PER_SOURCE / urls.length) : MAX_ITEMS_PER_SOURCE
+  const perUrlLimit = urls.length > 1 ? Math.ceil(maxItems / urls.length) : maxItems
 
   for (const url of urls) {
     const cached = cache[url] || {}
@@ -318,7 +318,7 @@ export async function fetchSourceItems(source, { cache = {}, fetchOptions = {}, 
     if (res.notModified) continue
     if (source.fetch_method === "rss") {
       const parsed = await parseRssItems(res.body, source)
-      for (const it of parsed.slice(0, MAX_ITEMS_PER_SOURCE)) {
+      for (const it of parsed.slice(0, maxItems)) {
         if (source.publish_mode !== "link_only" && (it.content || "").length < 80 && it.url && !knownUrls.has(it.canonical_url)) {
           try {
             const detailRes = await fetchWithRetry(it.url, fetchOptions)
@@ -371,7 +371,7 @@ export async function fetchSourceItems(source, { cache = {}, fetchOptions = {}, 
       if (!key || seen.has(key)) return false
       seen.add(key)
       return true
-    }).slice(0, MAX_ITEMS_PER_SOURCE),
+    }).slice(0, maxItems),
     cache: newCache,
     errors,
   }

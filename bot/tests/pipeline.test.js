@@ -274,3 +274,18 @@ test("eski sources.json formatı geriye uyumlu normalize edilir", () => {
   assert.equal(sources[0].image_permission, "none")
   assert.equal(sources[0].trust_level, "low")
 })
+
+test("eski tarihli içerik otomatik yayınlanmaz", async () => {
+  fresh()
+  const ghost = mockGhost()
+  const res = await processSource(officialSource({ id: "stale-test" }), {
+    force: true, now: fixedNow, ghost,
+    fetchItems: async () => ({ items: [item({ guid: "old1", url: "https://gov.example/haber/old", canonical_url: "https://gov.example/haber/old", source_published_at: "2022-04-06T09:00:00.000Z" })], cache: {} }),
+    summarize: async () => ({ ok: true, summary: SUMMARY_OK, usage: {} }),
+    logger: { log() {}, error() {} },
+  })
+  assert.equal(res.created, 0)
+  assert.equal(res.skipped, 1)
+  assert.equal(ghost.state.created.length, 0)
+  assert.equal(loadProcessed().processed["old1"].reason, "stale_item")
+})

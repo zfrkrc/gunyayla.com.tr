@@ -90,12 +90,15 @@ export async function processSource(sourceInput, deps = {}) {
 
   const processed = loadProcessed()
   const knownUrls = new Set(Object.keys(processed.processed || {}))
+  const maxItemAgeDays = Number(process.env.MAX_ITEM_AGE_DAYS || deps.maxItemAgeDays || 60)
+  const isFirstRun = !prevSourceState.last_fetch
   let fetched
   try {
     fetched = await fetchItems(source, {
       cache: prevSourceState.http_cache || {},
       knownUrls,
       fetchOptions: deps.fetchOptions,
+      maxItems: isFirstRun ? Number(process.env.FIRST_RUN_MAX_ITEMS || deps.firstRunMaxItems || 3) : undefined,
     })
   } catch (e) {
     const msg = e?.message || "fetch_error"
@@ -149,6 +152,19 @@ export async function processSource(sourceInput, deps = {}) {
         }
         skipped++
         continue
+      }
+
+      // Freshness: eski arşiv/haber sayfalarından otomatik yayın yapma
+      if (item.source_published_at) {
+        const pubMs = Date.parse(item.source_published_at)
+        if (Number.isFinite(pubMs)) {
+          const ageDays = (now.getTime() - pubMs) / 86400000
+          if (ageDays > maxItemAgeDays || ageDays < -2) {
+            if (shouldWrite) processed.processed[key] = { status: "skipped", reason: "stale_item", hash: item.content_hash, at: nowIso }
+            skipped++
+            continue
+          }
+        }
       }
 
       if (prior) {

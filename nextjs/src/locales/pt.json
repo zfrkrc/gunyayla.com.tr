@@ -1,0 +1,64 @@
+{
+  "code": "pt",
+  "nav": {
+    "news": "Notícias",
+    "village": "Aldeia",
+    "gallery": "Galeria",
+    "allNews": "Todas as Notícias",
+    "advertise": "Anúncios",
+    "editorPanel": "Painel de Edição",
+    "logout": "Sair",
+    "login": "Entrar",
+    "sendNews": "Enviar Notícia",
+    "searchPlaceholder": "Pesquisar Notícia",
+    "langLabel": "Idioma"
+  },
+  "footer": {
+    "pages": "Páginas",
+    "categories": "Categorias",
+    "contact": "Contato",
+    "agenda": "Principais Notícias",
+    "sports": "Esportes",
+    "economy": "Economia",
+    "newsletter": "Boletim",
+    "newsletterDesc": "Assine nosso boletim de notícias e não perca as atualizações.",
+    "rights": "Todos os direitos reservados."
+  },
+  "common": {
+    "readMore": "Continuar Lendo",
+    "loading": "Carregando...",
+    "noResults": "Nenhum resultado encontrado",
+    "back": "Voltar",
+    "search": "Pesquisar",
+    "share": "Compartilhar",
+    "email": "E-mail",
+    "password": "Senha",
+    "send": "Enviar"
+  },
+  "home": {
+    "title": "Notícias e Galeria Atuais",
+    "latestNews": "Últimas Notícias",
+    "moreNews": "Mais Notícias"
+  },
+  "about": {
+    "title": "Sobre Nós"
+  },
+  "gallery": {
+    "title": "Galeria"
+  },
+  "village": {
+    "title": "Aldeia"
+  },
+  "advertise": {
+    "title": "Anúncios"
+  },
+  "login": {
+    "title": "Entrar",
+    "emailLabel": "E-mail",
+    "passwordLabel": "Senha",
+    "submit": "Entrar"
+  },
+  "privacy": {
+    "title": "Política de Privacidade"
+  }
+}

@@ -2,6 +2,11 @@
   "name": "gunyayla-rss-bot",
   "private": true,
   "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test tests/*.test.js",
+    "audit:archive": "node scripts/audit-archive.js"
+  },
   "dependencies": {
     "rss-parser": "^3.13.0",
     "mysql2": "^3.11.5"

@@ -1,0 +1,64 @@
+{
+  "code": "es",
+  "nav": {
+    "news": "Noticias",
+    "village": "Pueblo",
+    "gallery": "Galería",
+    "allNews": "Todas las Noticias",
+    "advertise": "Anuncios",
+    "editorPanel": "Panel de Editores",
+    "logout": "Cerrar Sesión",
+    "login": "Iniciar Sesión",
+    "sendNews": "Enviar Noticia",
+    "searchPlaceholder": "Buscar Noticias...",
+    "langLabel": "Idioma"
+  },
+  "footer": {
+    "pages": "Páginas",
+    "categories": "Categorías",
+    "contact": "Contacto",
+    "agenda": "Portada",
+    "sports": "Deportes",
+    "economy": "Economía",
+    "newsletter": "Boletín",
+    "newsletterDesc": "Suscríbete al boletín de noticias para no perderte las actualizaciones.",
+    "rights": "Todos los derechos reservados."
+  },
+  "common": {
+    "readMore": "Continuar Leyendo",
+    "loading": "Cargando...",
+    "noResults": "No se encontraron resultados",
+    "back": "Atrás",
+    "search": "Buscar",
+    "share": "Compartir",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "send": "Enviar"
+  },
+  "home": {
+    "title": "Noticias y Galería actualizadas",
+    "latestNews": "Últimas Noticias",
+    "moreNews": "Más Noticias"
+  },
+  "about": {
+    "title": "Acerca de Nosotros"
+  },
+  "gallery": {
+    "title": "Galería"
+  },
+  "village": {
+    "title": "Pueblo"
+  },
+  "advertise": {
+    "title": "Anuncios"
+  },
+  "login": {
+    "title": "Iniciar Sesión",
+    "emailLabel": "Correo electrónico",
+    "passwordLabel": "Contraseña",
+    "submit": "Iniciar Sesión"
+  },
+  "privacy": {
+    "title": "Política de Privacidad"
+  }
+}

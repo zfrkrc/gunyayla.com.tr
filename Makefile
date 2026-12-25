@@ -95,3 +95,13 @@ temizle:
 	@echo "⚠️  TÜM VERİLER SİLİNECEK! ENTER ile devam, CTRL+C ile iptal"
 	@read onay
 	docker compose down -v --rmi local
+
+
+## Testler (bot pipeline + frontend regresyon)
+test-bot:
+	cd bot && npm test
+
+test-frontend:
+	cd nextjs && npm test
+
+test: test-bot test-frontend

@@ -3,8 +3,16 @@
   "full_name": "Günyaylam",
   "biography": "Günyayla Köyü Facebook ve Instagram Sayfasıdır.",
   "profile_url": "https://www.instagram.com/gunyaylam/",
-  "updated_at": "2026-12-24T21:19:15.197922+00:00",
+  "updated_at": "2026-12-25T03:17:37.861993+00:00",
   "items": [
+    {
+      "code": "DhWV9D2MOLs",
+      "permalink": "https://www.instagram.com/reel/DhWV9D2MOLs/",
+      "image": "/instagram/DhWV9D2MOLs.jpg",
+      "kind": "reel",
+      "caption": "#keşfetteyiz #keşfet #günyayla #günyaylaköyü",
+      "date": "2026-12-24"
+    },
     {
       "code": "DhVSVH_sKH4",
       "permalink": "https://www.instagram.com/reel/DhVSVH_sKH4/",
@@ -91,14 +99,6 @@
       "image": "/instagram/DfXiQaoMa_W.jpg",
       "kind": "reel",
       "caption": "Eren AKBULUT'un asker eğlencesi.",
-      "date": "2026-11-05"
-    },
-    {
-      "code": "DfXhtVpM0GF",
-      "permalink": "https://www.instagram.com/reel/DfXhtVpM0GF/",
-      "image": "/instagram/DfXhtVpM0GF.jpg",
-      "kind": "reel",
-      "caption": "Taner AKBULUT'un oğlu EREN AKBULUT'un asker eğlencesindeyiz. ALLAH hayırlı eylesin. Tez zamanda git gel Eren Çavuş...",
       "date": "2026-11-05"
     }
   ]

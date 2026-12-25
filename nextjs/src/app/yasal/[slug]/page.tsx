@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { RemovalRequestForm } from '@/components/RemovalRequestForm';
 
 type Section = { title: string; paragraphs?: string[]; bullets?: string[] };
 type LegalPageData = { title: string; summary: string; sections: Section[] };
@@ -179,13 +180,162 @@ const PAGES: Record<string, LegalPageData> = {
       },
     ],
   },
+
+  kunye: {
+    title: 'Künye',
+    summary: 'GünYayla Haber sitesinin sahibi, iletişim bilgileri ve 5187 sayılı Basın Kanunu kapsamındaki künye bilgileri.',
+    sections: [
+      {
+        title: '1. Yayın Sahibi / İşletmeci',
+        paragraphs: [
+          'GünYayla Haber (gunyayla.com.tr) hizmetini işleten: Zafer Karaca (ZK)',
+          'Adres: İstanbul, Türkiye',
+          'E-posta: zafer@zaferkaraca.net',
+          'Web: https://gunyayla.com.tr',
+        ],
+      },
+      {
+        title: '2. 5187 Sayılı Basın Kanunu Kapsamındaki Bilgiler',
+        paragraphs: [
+          '5187 sayılı Basın Kanunu m.4 uyarınca internet haber sitelerinde; faaliyet gösterilen iş yeri adresi, ticari unvan, elektronik posta adresi, iletişim telefonu, elektronik tebligat adresi ile yer sağlayıcısının adı ve adresi, kullanıcıların ana sayfadan doğrudan ulaşabileceği şekilde iletişim başlığı altında bulundurulur.',
+          'Ticari unvan, tam iş yeri adresi, iletişim telefonu, elektronik tebligat adresi, yer sağlayıcı bilgileri ve sorumlu müdür bilgileri henüz kesinleşmediği için bu sayfada uydurulmamıştır. Bu bilgiler site yönetimi tarafından sağlandığında güncellenecektir.',
+        ],
+      },
+      {
+        title: '3. Sorumluluk Notu',
+        paragraphs: [
+          'Bu sayfada yer alan bilgiler ve diğer hukuki sayfalar tek başına sorumluluğu ortadan kaldırmaz. Yayınlanan içeriklerden doğan hukuki sorumluluk, ilgili mevzuat çerçevesinde yayın sahibi ve ilgili kişilerde kalır.',
+        ],
+      },
+    ],
+  },
+  'icerik-telif-politikasi': {
+    title: 'İçerik ve Telif Hakları Politikası',
+    summary: 'Kaynak kullanımı, özetleme, görsel kullanımı, yapay zekâ kullanımı ve telif haklarına ilişkin politika.',
+    sections: [
+      {
+        title: '1. Yaklaşımımız',
+        paragraphs: [
+          'GünYayla Haber, Yozgat merkez ve ilçelerine ilişkin resmî kurum duyurularını ve yerel basın kaynaklarını takip ederek okurlarına ulaştırır. Kaynak göstermek tek başına yayın izni anlamına gelmez; her kaynağın kullanım koşulları, robots.txt kuralları ve telif durumu ayrıca değerlendirilir.',
+          'Varsayılan olarak tam metin yayınlama kapalıdır. Açık izin veya doğrulanmış hukuki dayanak olmadan kaynak metnin tamamı yayınlanmaz.',
+        ],
+      },
+      {
+        title: '2. 5846 Sayılı Fikir ve Sanat Eserleri Kanunu',
+        bullets: [
+          'FSEK m.31: Resmen yayımlanan veya ilan olunan kanun, Cumhurbaşkanlığı kararnamesi, yönetmelik, tebliğ, genelge ve kazai kararların çoğaltılması, yayılması, işlenmesi veya herhangi bir suretle bunlardan faydalanma serbesttir.',
+          'FSEK m.35: İktibas serbestisi kapsamında alıntı yapılabilmesi için alıntının belli olacak şekilde yapılması, kaynak ve eser sahibinin belirtilmesi gerekir; bu sınır, haber özeti adı altında bütün bir içeriğin kopyalanmasına izin vermez.',
+          'FSEK m.36: Günlük havadis ve haberlerin iktibası ile gazete/dergi makalelerinin izinsiz alınmasına ilişkin kurallar çerçevesinde kaynak, tarih, sayı ve yazar bilgisi gösterilir; iktibas hakkı saklı tutulan içerikler için ayrıca izin gerekir.',
+          'FSEK m.37: Haber niteliğinde ve bilgilendirme kapsamını aşmamak kaydıyla günlük hadiselere bağlı parça kullanımı sınırlıdır; hak sahibinin hukuki menfaatlerine zarar verecek veya eserden normal yararlanmaya aykırı biçimde kullanılamaz.',
+        ],
+      },
+      {
+        title: '3. 5187 Sayılı Basın Kanunu ve Diğer Mevzuat',
+        bullets: [
+          '5187 m.4: İnternet haber sitelerinde iletişim bilgileri, içeriğin ilk kez sunulduğu tarih ve sonraki güncelleme tarihleri her erişimde değişmeyecek şekilde gösterilir.',
+          '5187 m.10: İnternet haber sitelerinde yayınlanan içerikler, gerektiğinde Cumhuriyet Başsavcılığına teslim edilmek üzere doğruluğu ve bütünlüğü sağlanmış şekilde iki yıl süreyle muhafaza edilir.',
+          '5187 m.14: Düzeltme ve cevap hakkı kapsamındaki talepler, internet haber sitelerinde en geç bir gün içinde ilgili yayının sayfasında URL bağlantısıyla yayımlanır.',
+          '5187 m.24: Süreli yayında yayımlanmış haber, yazı ve resimleri kaynak göstermeksizin yeniden yayımlamak yaptırıma tabidir; yeniden yayım hakkı saklı tutulmuşsa izin gerekir.',
+          '6102 sayılı TTK haksız rekabet hükümleri, 6698 sayılı KVKK ve kişilik hakları ile gerektiğinde 5651 sayılı Kanun hükümleri de içerik ve kaynak kullanımında dikkate alınır.',
+        ],
+      },
+      {
+        title: '4. Kaynak Kullanımı ve Özetleme',
+        bullets: [
+          'Resmî kurum ve belediye kaynaklarında öncelikle RSS/Atom, izinli API, ardından HTML listeleri kullanılır; robots.txt ve erişim kurallarına uyulur, engel/CAPTCHA/paywall aşılmaz.',
+          'Yerel basın kaynaklarında varsayılan yayın modu bağlantı (link-only) veya kısa olgusal özettir. Özgün röportaj, köşe yazısı, özel haber ve ajans içerikleri izinsiz çoğaltılmaz.',
+          'Kısa olgusal özetlerde hedef 50-100 kelimedir. Bu aralık hukuki olarak güvenli bir sınır değildir; özetin kaynak metnin ayırt edici ifadelerini ve anlatımını kopyalamaması, tarih/isim/rakam/konum bilgilerini değiştirmemesi ve bilgi uydurmaması esastır.',
+          'Her içerikte kaynak adı, orijinal URL, kaynak yayın tarihi, varsa muhabir/ajans bilgisi gösterilir. Ulusal kaynaklardan yalnızca Yozgat ve ilçeleriyle ilgili içerikler alınır.',
+          'Aynı olay birden fazla kaynaktan geldiğinde URL, içerik hash’i ve başlık benzerliğiyle tekilleştirilir; birincil resmî kaynak önceliklendirilir.',
+        ],
+      },
+      {
+        title: '5. Görseller ve Yapay Zekâ',
+        bullets: [
+          'İzinsiz fotoğraf, video, logo ve thumbnail yayınlanmaz veya hotlink edilmez. Görsel izni doğrulanmamış kaynaklarda görsel kullanılmaz; kategori bazlı temsili görsel kullanılabilir.',
+          'Yapay zekâ ile üretilen temsili görseller “Temsili görsel (AI)” olarak etiketlenir.',
+          'Özetleme için mevcut düşük maliyetli/yerel model altyapısı kullanılır. AI erişilemezse içerik yalnızca kaynağa bağlantı (link-only) olarak yayımlanır veya manuel incelemeye alınır.',
+          'Kişisel veri, çocuklar, mağdurlar, suç isnatları ve hassas içerikler manuel onaya gönderilir; hukuki belirsizlikte fail-closed davranılır.',
+        ],
+      },
+      {
+        title: '6. İhlal Bildirimi ve Kaldırma',
+        paragraphs: [
+          'Telif hakkı ihlali, kişilik hakkı ihlali, kişisel veri veya hatalı içerik bildirimlerinizi İçerik Kaldırma Talebi sayfasından veya zafer@zaferkaraca.net adresinden iletebilirsiniz. Talepler incelenir, gerekli görülen içerikler yayından kaldırılır veya düzeltilir; incelenen içeriklerin yeniden otomatik yayınlanmasını engelleyen kayıtlar tutulur.',
+          'Bu politika bilgilendirme amaçlıdır; hukuki danışmanlık teşkil etmez ve tek başına sorumluluğu ortadan kaldırmaz.',
+        ],
+      },
+    ],
+  },
+  'duzeltme-cevap-hakki': {
+    title: 'Düzeltme ve Cevap Hakkı',
+    summary: '5187 sayılı Basın Kanunu m.14 kapsamında düzeltme ve cevap hakkının kullanımı.',
+    sections: [
+      {
+        title: '1. Hak Sahipleri ve Süre',
+        paragraphs: [
+          'Süreli yayınlarda ve internet haber sitelerinde kişilerin şeref ve haysiyetini ihlal edici veya kişilerle ilgili gerçeğe aykırı yayım yapılması halinde, bundan zarar gören kişi yayım tarihinden itibaren iki ay içinde düzeltme ve cevap yazısı gönderebilir. Düzeltme ve cevap hakkına sahip kişinin ölmesi halinde bu hak mirasçılardan biri tarafından kullanılabilir ve süreye bir ay eklenir.',
+          'Düzeltme ve cevap yazısı suç unsuru içermemeli ve üçüncü kişilerin hukuken korunan menfaatlerine aykırı olmamalıdır.',
+        ],
+      },
+      {
+        title: '2. Yayımlama Yükümlülüğü',
+        paragraphs: [
+          'İnternet haber sitelerinde sorumlu müdür, düzeltme ve cevap yazısını hiçbir düzeltme ve ekleme yapmaksızın, yazıyı aldığı tarihten itibaren en geç bir gün içinde ilgili yayının yer aldığı sayfada URL bağlantısı sağlamak suretiyle aynı puntolarla ve aynı şekilde yayımlar.',
+          'Yayın hakkında erişimin engellenmesi ve/veya içeriğin çıkarılması kararının uygulanması ya da internet haber sitesi tarafından içeriğin kendiliğinden çıkarılması durumunda, düzeltme ve cevap metni ilgili yayının yapıldığı internet haber sitesinde ilk yirmi dört saati ana sayfada olmak üzere bir hafta süreyle yayımlanır.',
+          'Düzeltme ve cevapta buna neden olan eser belirtilir; düzeltme ve cevap ilgili yazıdan uzun olamaz.',
+        ],
+      },
+      {
+        title: '3. Başvuru Yöntemi',
+        paragraphs: [
+          'Talebinizi zafer@zaferkaraca.net adresine “Düzeltme ve Cevap Talebi” konu başlığıyla; talebe konu içeriğin bağlantısı, yayım tarihi, düzeltme/cevap metni ve iletişim bilgilerinizle iletebilirsiniz.',
+          'Süresi içinde yayımlanmaması veya mevzuata aykırı yayımlanması halinde ilgili kişi 5187 m.14 uyarınca bulunduğu yer sulh ceza hâkiminden karar verilmesini talep edebilir.',
+        ],
+      },
+    ],
+  },
+  'icerik-kaldirma-talebi': {
+    title: 'İçerik Kaldırma Talebi',
+    summary: 'Telif hakkı, kişilik hakkı, kişisel veri veya hatalı içerik bildirimi için kaldırma talebi oluşturma.',
+    sections: [
+      {
+        title: '1. Hangi Talepler İçin?',
+        bullets: [
+          '5846 sayılı FSEK kapsamında telif hakkı ihlali iddiaları (eser, fotoğraf, video, haber metni).',
+          'Kişilik hakları, şeref ve haysiyet ihlali veya gerçeğe aykırı yayım.',
+          '6698 sayılı KVKK kapsamında kişisel veri ihlali veya silme/düzeltme talepleri.',
+          '5651 sayılı Kanun veya ilgili mevzuat kapsamındaki hukuka aykırılık iddiaları.',
+          'Maddi hata, yanlış tarih/isim/konum veya güncelliğini yitirmiş bilgi düzeltmeleri.',
+        ],
+      },
+      {
+        title: '2. Gerekli Bilgiler',
+        paragraphs: [
+          'Talebinizde içeriğin tam URL’si, talep gerekçesi, hak sahipliğinizi veya ilginizi gösteren bilgiler ve iletişim bilgileriniz yer almalıdır. Telif bildirimlerinde eser sahipliği/ yetki belgesi ve ihlal edildiği iddia edilen eserin tanımı eklenmelidir.',
+          'Talepler audit log’a kaydedilir; içerik incelenir, gerekli görülürse yayından kaldırılır veya düzeltilir. İncelenen içeriklerin yeniden otomatik yayınlanmasını engellemek üzere kara liste kaydı oluşturulur.',
+        ],
+      },
+      {
+        title: '3. Süreç ve Haklar',
+        paragraphs: [
+          'Başvurular en kısa sürede, en geç 30 gün içinde yanıtlanır. Acil kişisel güvenlik veya çocuklara ilişkin taleplerde öncelik uygulanır. Talebin reddi halinde gerekçe bildirilir; ilgili mevzuat kapsamında yetkili mercilere başvuru hakkınız saklıdır.',
+          'Bu form, talebinizi incelememiz için gerekli bilgileri toplar; doğrudan hukuki başvuru yerine geçmez ve tek başına sorumluluğu ortadan kaldırmaz.',
+        ],
+      },
+    ],
+  },
 };
 
 const NAV = [
+  ['kunye', 'Künye'],
+  ['iletisim', 'İletişim'],
+  ['icerik-telif-politikasi', 'İçerik ve Telif Hakları Politikası'],
+  ['gizlilik', 'Gizlilik Politikası'],
+  ['duzeltme-cevap-hakki', 'Düzeltme ve Cevap Hakkı'],
+  ['icerik-kaldirma-talebi', 'İçerik Kaldırma Talebi'],
   ['kvkk', 'KVKK Aydınlatma'],
-  ['gizlilik', 'Gizlilik ve Çerez'],
   ['kullanim-kosullari', 'Kullanım Koşulları'],
-  ['iletisim', 'İletişim / Künye'],
 ] as const;
 
 export function generateStaticParams() {
@@ -223,6 +373,18 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
             ) : null}
           </section>
         ))}
+        {slug === 'icerik-kaldirma-talebi' && (
+          <section className="mt-10 rounded-xl border border-white/10 bg-[#050508] p-5">
+            <h2 className="text-lg font-semibold text-gray-100">Kaldırma / Düzeltme Talebi Formu</h2>
+            <p className="mt-1 text-xs text-gray-500">Form gönderimi audit log’a kaydedilir. Zorunlu alanlar işaretlidir.</p>
+            <RemovalRequestForm />
+          </section>
+        )}
+        {slug === 'icerik-telif-politikasi' || slug === 'icerik-kaldirma-talebi' || slug === 'kunye' ? (
+          <p className="mt-8 rounded-lg border border-amber-500/20 bg-amber-500/5 p-4 text-xs leading-6 text-amber-200/80">
+            Not: Bu sayfa ve diğer hukuki sayfalar tek başına hukuki sorumluluğu ortadan kaldırmaz; nihai hukuki değerlendirme için uzman görüşü alınmalıdır.
+          </p>
+        ) : null}
         <div className="mt-10 border-t border-white/10 pt-5 text-xs text-gray-500">
           <strong className="text-gray-200">{CONTACT.operator}</strong> · {CONTACT.address} ·{' '}
           <a href={`mailto:${CONTACT.email}`} className="text-primary underline">{CONTACT.email}</a>

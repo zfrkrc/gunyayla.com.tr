@@ -1,0 +1,64 @@
+{
+  "code": "de",
+  "nav": {
+    "news": "Nachrichten",
+    "village": "Dorf",
+    "gallery": "Galerie",
+    "allNews": "Alle Nachrichten",
+    "advertise": "Werbung",
+    "editorPanel": "Redakteurs-Panel",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "sendNews": "Nachricht senden",
+    "searchPlaceholder": "Nachrichten suchen…",
+    "langLabel": "Sprache"
+  },
+  "footer": {
+    "pages": "Seiten",
+    "categories": "Kategorien",
+    "contact": "Kontakt",
+    "agenda": "Aktuelles",
+    "sports": "Sport",
+    "economy": "Wirtschaft",
+    "newsletter": "Newsletter",
+    "newsletterDesc": "Abonnieren Sie unseren Nachrichten-Newsletter und verpassen Sie keine Aktualisierungen.",
+    "rights": "Alle Rechte vorbehalten."
+  },
+  "common": {
+    "readMore": "Weiterlesen",
+    "loading": "Laden…",
+    "noResults": "Keine Ergebnisse",
+    "back": "Zurück",
+    "search": "Suchen",
+    "share": "Teilen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "send": "Senden"
+  },
+  "home": {
+    "title": "Aktuelle Nachrichten und Galerie",
+    "latestNews": "Letzte Nachrichten",
+    "moreNews": "Mehr Nachrichten"
+  },
+  "about": {
+    "title": "Über uns"
+  },
+  "gallery": {
+    "title": "Galerie"
+  },
+  "village": {
+    "title": "Dorf"
+  },
+  "advertise": {
+    "title": "Werbung"
+  },
+  "login": {
+    "title": "Anmelden",
+    "emailLabel": "E-Mail",
+    "passwordLabel": "Passwort",
+    "submit": "Anmelden"
+  },
+  "privacy": {
+    "title": "Datenschutz"
+  }
+}

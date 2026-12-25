@@ -46,6 +46,18 @@ export default async function ReklamPage() {
         </p>
       </div>
 
+      {/* Ekosistem / Hakkımızda promo */}
+      <div className="bg-[#0f0f16] border border-white/10 rounded-2xl p-5 md:p-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">GünYayla &amp; ZK Teknoloji Ekosistemi</p>
+          <h2 className="mt-1 text-lg md:text-xl font-bold text-gray-100">Kim olduğumuzu ve verdiğimiz tüm hizmetleri keşfedin</h2>
+          <p className="mt-1 text-sm text-gray-400">InsightMap AI, Parsel AI, CafeOS, OtelSaaS, PulseCare, Berberim Gelsin, DosyaLab, Pentaas, veri merkezi, güvenlik ve daha fazlası.</p>
+        </div>
+        <Link href="/hakkimizda" className="shrink-0 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white text-center hover:opacity-90 transition">
+          Hakkımızda &amp; Hizmetler →
+        </Link>
+      </div>
+
       {/* Iletisim kutusu */}
       <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-6 md:p-8 mb-10 text-white text-center md:text-left">
         <div className="md:flex md:items-center md:justify-between">

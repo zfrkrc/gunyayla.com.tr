@@ -4,15 +4,21 @@ import Link from "next/link"
 import { useSession, signOut } from "@/lib/auth-client"
 import Image from "next/image"
 import { useState } from "react"
+import LanguageSwitcher from "@/components/LanguageSwitcher"
+import type { Lang, Dictionary } from "@/lib/i18n"
 
 export function Navbar({
   siteTitle,
   logo,
   navigation,
+  lang = "tr",
+  dict,
 }: {
   siteTitle: string
   logo: string | null
   navigation: { label: string; url: string }[]
+  lang?: Lang
+  dict?: Dictionary["nav"]
 }) {
   const { data: session } = useSession()
   const [open, setOpen] = useState(false)
@@ -46,6 +52,9 @@ export function Navbar({
                 Haberler
               </Link>
             )}
+          <Link href="/hakkimizda" className="px-3 py-2 text-gray-200 hover:text-white hover:bg-[#0f0f16]/10 rounded-lg transition">
+            Hakkımızda
+          </Link>
           <Link href="/haber-gonder" className="px-3 py-2 text-amber-400 hover:text-amber-300 rounded-lg transition font-semibold">
             Haber Gönder
           </Link>
@@ -79,6 +88,10 @@ export function Navbar({
             )}
           </svg>
         </button>
+
+        <div className="hidden md:flex items-center gap-2">
+          <LanguageSwitcher lang={lang} />
+        </div>
 
         {/* Kullanıcı */}
         <div className="hidden md:flex items-center gap-3">
@@ -157,6 +170,7 @@ export function Navbar({
             : (
               <Link href="/" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-gray-300 hover:bg-primary-light rounded-lg text-sm font-medium">Haberler</Link>
             )}
+          <Link href="/hakkimizda" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-gray-300 hover:bg-primary-light rounded-lg text-sm font-medium">Hakkımızda</Link>
           <Link href="/haber-gonder" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-amber-400 hover:bg-[#050508] rounded-lg text-sm font-semibold">Haber Gönder</Link>
           {session ? (
             <>

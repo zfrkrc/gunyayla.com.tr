@@ -20,6 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
       ],
       apple: "/favicon.png",
     },
+    alternates: {
+      canonical: "https://gunyayla.com.tr",
+      types: { "application/rss+xml": "https://gunyayla.com.tr/rss.xml" },
+    },
   }
 }
 
@@ -96,15 +100,19 @@ gtag('config', '${gaId}');`}
                       <li><Link href="/reklam" className="text-xs text-gray-400 hover:text-primary transition">{dict.nav.advertise}</Link></li>
                     </>
                   )}
+                  <li><Link href="/hakkimizda" className="text-xs text-gray-400 hover:text-primary transition">Hakkımızda</Link></li>
                   <li><Link href="/haber-gonder" className="text-xs text-amber-400 hover:text-amber-300 transition">{dict.nav.sendNews}</Link></li>
                 </ul>
               </div>
               <div>
                 <h3 className="text-sm font-bold text-gray-100 mb-3">{dict.footer.categories}</h3>
                 <ul className="space-y-1.5">
-                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.agenda}</Link></li>
-                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.sports}</Link></li>
-                  <li><Link href="/" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.economy}</Link></li>
+                  <li><Link href="/kategori/gundem" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.agenda}</Link></li>
+                  <li><Link href="/kategori/spor" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.sports}</Link></li>
+                  <li><Link href="/kategori/ekonomi" className="text-xs text-gray-400 hover:text-primary transition">{dict.footer.economy}</Link></li>
+                  <li><Link href="/kategori/resmi-duyurular" className="text-xs text-gray-400 hover:text-primary transition">Resmî Duyurular</Link></li>
+                  <li><Link href="/kategori/ilceler" className="text-xs text-gray-400 hover:text-primary transition">İlçeler</Link></li>
+                  <li><Link href="/ilce/merkez" className="text-xs text-gray-400 hover:text-primary transition">Merkez</Link></li>
                 </ul>
               </div>
               <div>
@@ -117,10 +125,16 @@ gtag('config', '${gaId}');`}
               </div>
             </div>
             <div className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-white/5 pt-5 text-[11px] text-gray-500">
+              <Link href="/hakkimizda" className="hover:text-primary">Hakkımızda</Link>
+              <Link href="/yasal/kunye" className="hover:text-primary">Künye</Link>
+              <Link href="/yasal/iletisim" className="hover:text-primary">İletişim</Link>
+              <Link href="/yasal/icerik-telif-politikasi" className="hover:text-primary">İçerik ve Telif Hakları Politikası</Link>
+              <Link href="/yasal/gizlilik" className="hover:text-primary">Gizlilik Politikası</Link>
+              <Link href="/yasal/duzeltme-cevap-hakki" className="hover:text-primary">Düzeltme ve Cevap Hakkı</Link>
+              <Link href="/yasal/icerik-kaldirma-talebi" className="hover:text-primary">İçerik Kaldırma Talebi</Link>
               <Link href="/yasal/kvkk" className="hover:text-primary">KVKK Aydınlatma</Link>
-              <Link href="/yasal/gizlilik" className="hover:text-primary">Gizlilik ve Çerez</Link>
               <Link href="/yasal/kullanim-kosullari" className="hover:text-primary">Kullanım Koşulları</Link>
-              <Link href="/yasal/iletisim" className="hover:text-primary">İletişim / Künye</Link>
+              <Link href="/rss.xml" className="hover:text-primary">RSS</Link>
               <Link href="/abonelik-iptal" className="hover:text-primary">Abonelikten çık</Link>
             </div>
             <div className="border-t border-white/5 pt-6 text-center text-xs text-gray-400">

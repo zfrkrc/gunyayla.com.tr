@@ -5,7 +5,15 @@ const GHOST_KEY = process.env.GHOST_CONTENT_API_KEY
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://gunyayla.com.tr").replace(/\/+$/, "")
 const PAGE_SIZE = 45000
 
-type SitemapPost = { slug: string; updated_at?: string | null }
+const STATIC_PATHS: string[] = [
+  "/hakkimizda",
+  "/haberler",
+  ...["merkez","akdagmadeni","aydincik","bogazliyan","candir","cayiralan","cekerek","kadisehri","saraykent","sarikaya","sorgun","sefaatli","yenifakili","yerkoy"].map((d) => `/ilce/${d}`),
+  ...["gundem","ilceler","koy","belediye-hizmetleri","tarim-hayvancilik","egitim","saglik","ekonomi","is-ilanlari","spor","kultur-sanat","ulasim","hava-durumu","elektrik-su-kesintileri","resmi-duyurular","afet-acil-durum"].map((c) => `/kategori/${c}`),
+  "/yasal/kunye","/yasal/iletisim","/yasal/icerik-telif-politikasi","/yasal/gizlilik","/yasal/duzeltme-cevap-hakki","/yasal/icerik-kaldirma-talebi","/yasal/kvkk","/yasal/kullanim-kosullari",
+]
+
+type SitemapPost = { slug: string; updated_at?: string | null; tags?: { slug?: string }[] }
 
 const pageCache = new Map<number, { at: number; posts: SitemapPost[] }>()
 
@@ -13,12 +21,13 @@ async function loadPosts(page: number): Promise<SitemapPost[]> {
   const cached = pageCache.get(page)
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.posts
   if (!GHOST_KEY) return []
-  const url = `${GHOST_URL}/ghost/api/content/posts/?limit=${PAGE_SIZE}&page=${page}&fields=slug,updated_at`
+  const url = `${GHOST_URL}/ghost/api/content/posts/?limit=${PAGE_SIZE}&page=${page}&include=tags&fields=slug,updated_at`
   const res = await fetch(`${url}&key=${GHOST_KEY}`, { next: { revalidate: 300 } })
   if (!res.ok) return []
   const data = await res.json()
   const posts: SitemapPost[] = (data.posts ?? [])
     .filter((p: any) => typeof p?.slug === "string" && p.slug.trim().length > 0)
+    .filter((p: any) => !(p.tags || []).some((t: any) => t?.slug === "link-only"))
     .map((p: any) => ({ slug: p.slug.trim(), updated_at: p.updated_at || null }))
   pageCache.set(page, { at: Date.now(), posts })
   return posts
@@ -65,7 +74,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ path?:
     const items = Array.from({ length: pages }, (_, i) => {
       const loc = `${SITE_URL}/sitemap-posts-${i + 1}.xml`
       return `<sitemap><loc>${xmlEscape(loc)}</loc>${lastmod ? `<lastmod>${xmlEscape(String(lastmod))}</lastmod>` : ""}</sitemap>`
-    }).join("")
+    }).join("") + `<sitemap><loc>${xmlEscape(SITE_URL + "/sitemap-pages.xml")}</loc>${lastmod ? `<lastmod>${xmlEscape(String(lastmod))}</lastmod>` : ""}</sitemap>`
     return xmlResponse(
       `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items}</sitemapindex>`
     )
@@ -86,6 +95,13 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ path?:
     return xmlResponse(
       `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`
     )
+  }
+
+  if (path[0] === "pages") {
+    const meta = await loadIndexMeta()
+    const lastmod = meta.lastmod ? `<lastmod>${xmlEscape(String(meta.lastmod))}</lastmod>` : ""
+    const urls = STATIC_PATHS.map((p) => `<url><loc>${xmlEscape(SITE_URL + p)}</loc>${lastmod}</url>`).join("")
+    return xmlResponse(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`)
   }
 
   return new NextResponse("Not Found", { status: 404 })

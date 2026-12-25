@@ -16,7 +16,10 @@ const NAV = [
   { group: "Topluluk" },
   { href: "/admin/members", label: "Üyeler", icon: "👥" },
   { group: "İçerik & Dağıtım" },
-  { href: "/admin/rss-sources", label: "RSS Kaynakları", icon: "📡" },
+  { href: "/admin/rss-sources", label: "Kaynak Yönetimi", icon: "📡" },
+  { href: "/admin/review", label: "Manuel Onay", icon: "🛡️" },
+  { href: "/admin/copyright", label: "Telif & Kaldırma", icon: "⚖️" },
+  { href: "/admin/pipeline", label: "İstatistikler", icon: "📊" },
   { href: "/admin/reklam", label: "Reklam", icon: "📢" },
 ];
 

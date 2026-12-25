@@ -10,7 +10,7 @@ import Link from "next/link"
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const { posts, meta } = await getPosts(1, 20)
+  const { posts, meta } = await getPosts(1, 32)
   const tags = await getTags()
   const settings = await getSiteSettings()
   const siteTitle = settings?.title || "GünYayla"
@@ -26,10 +26,12 @@ export default async function HomePage() {
     )
   }
 
-  const [hero, ...rest] = posts
-  const sideNews = rest.slice(0, 3)
-  const featured = rest.slice(3, 7)
-  const initialList = rest.slice(7)
+  const hero = posts.find((p: any) => p.feature_image) || posts[0]
+  const rest = posts.filter((p: any) => p.id !== hero.id)
+  const priority = [...rest].sort((a: any, b: any) => (b.feature_image ? 1 : 0) - (a.feature_image ? 1 : 0))
+  const sideNews = priority.slice(0, 3)
+  const featured = priority.slice(3, 7)
+  const initialList = priority.slice(7)
 
   return (
     <div className="space-y-10">

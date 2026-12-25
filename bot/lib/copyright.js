@@ -77,7 +77,7 @@ export function isUrlBlocked(url, blocklist = []) {
  * Kaynak göstermek tek başına yayın izni değildir.
  * Varsayılan: tam metin kapalı, görsel yayını kapalı, yerel basın link-only.
  */
-export function copyrightGate({ source, item, blocklist = [], fulltextEnabled = false, now = new Date() }) {
+export function copyrightGate({ source, item, blocklist = [], fulltextEnabled = false, allowSourceImages = process.env.ALLOW_SOURCE_IMAGES === "true", now = new Date() }) {
   const src = normalizeSource(source)
   const reasons = []
 
@@ -117,14 +117,14 @@ export function copyrightGate({ source, item, blocklist = [], fulltextEnabled = 
 
   if (mode === "factual_summary") {
     if (detectAgencyOrExclusive(combinedText)) {
-      return { action: "publish", mode: "link_only", reason: "agency_or_exclusive_link_only", summaryAllowed: false, imageAllowed: false, reasons: [...reasons, "agency_or_exclusive_link_only"] }
+      return { action: "publish", mode: "link_only", reason: "agency_or_exclusive_link_only", summaryAllowed: false, imageAllowed: allowSourceImages, reasons: [...reasons, "agency_or_exclusive_link_only", allowSourceImages ? "image_source_thumb" : "image_blocked"] }
     }
-    const imageAllowed = src.image_permission === "permitted"
+    const imageAllowed = src.image_permission === "permitted" || allowSourceImages
     return { action: "publish", mode: "factual_summary", reason: "factual_summary_allowed", summaryAllowed: true, imageAllowed, reasons: [...reasons, "factual_summary_allowed", imageAllowed ? "image_permitted" : "image_blocked"] }
   }
 
   // link_only
-  return { action: "publish", mode: "link_only", reason: "link_only", summaryAllowed: false, imageAllowed: false, reasons: [...reasons, "link_only", "image_blocked"] }
+  return { action: "publish", mode: "link_only", reason: "link_only", summaryAllowed: false, imageAllowed: allowSourceImages, reasons: [...reasons, "link_only", allowSourceImages ? "image_source_thumb" : "image_blocked"] }
 }
 
 export function imageAllowedForSource(source) {

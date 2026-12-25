@@ -118,8 +118,9 @@ export function parseRssItems(xml, source = {}) {
       const rawContent = it.contentEncoded || it.content || it.contentSnippet || it.summary || ""
       const content = truncateText(stripHtml(String(rawContent)), 4000)
       const url = it.link || it.guid || ""
+      const contentImage = String(rawContent).match(/<img[^>]+src=["']([^"']+)["']/i)?.[1] || null
       const image = it.enclosure?.type?.startsWith("image") ? it.enclosure.url
-        : it.mediaContent?.$?.url || it.mediaThumbnail?.$?.url || null
+        : it.mediaContent?.$?.url || it.mediaThumbnail?.$?.url || contentImage || null
       return {
         guid: it.guid || url || it.title || "",
         url,
@@ -292,7 +293,16 @@ export function extractDetail(html, url, source = {}) {
     if (ps.length) content = truncateText(ps.slice(0, 10).join("\n\n"), 4000)
   }
 
-  const imageUrl = extractMeta(html, "og:image") || (String(html).match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] || null
+  const badImage = (u) => !u || /(?:ataturk|logo|loading|favicon|placeholder|sprite|icon[_-]|\/icon\.|header_menu|cimer|warning_bar|ie8-panel)/i.test(String(u)) || /\.svg(?:\?|$)/i.test(String(u))
+  const contentImgMatch = String(contentHtml || "").match(/<img[^>]+src=["']([^"']+)["']/i)
+  let imageUrl = contentImgMatch?.[1] || null
+  if (badImage(imageUrl)) imageUrl = null
+  if (!imageUrl) {
+    const candidate = extractMeta(html, "og:image") || extractMeta(html, "twitter:image") || (String(html).match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1] || null
+    if (!badImage(candidate)) imageUrl = candidate
+  }
+  if (imageUrl && imageUrl.startsWith("//")) imageUrl = "https:" + imageUrl
+  else if (imageUrl && imageUrl.startsWith("/")) { try { imageUrl = new URL(imageUrl, url).toString() } catch {} }
   const author = extractMeta(html, "article:author") || extractMeta(html, "author") || null
   return { title, content, source_published_at: date, image_url: imageUrl, author, url }
 }
@@ -338,8 +348,20 @@ export async function fetchSourceItems(source, { cache = {}, fetchOptions = {}, 
           items.push({ ...link, content: "", rawSummary: "", guid: link.canonical_url, source_url: url, already_processed: true })
           continue
         }
-        if (source.publish_mode === "link_only") {
+        if (source.publish_mode === "link_only" && process.env.ALLOW_SOURCE_IMAGES !== "true") {
           items.push({ ...link, content: "", rawSummary: "", guid: link.canonical_url, source_url: url })
+        } else if (source.publish_mode === "link_only" && process.env.ALLOW_SOURCE_IMAGES === "true") {
+          try {
+            const detailRes = await fetchWithRetry(link.url, fetchOptions)
+            const detail = extractDetail(detailRes.body, link.url, source)
+            items.push({
+              ...link, guid: link.canonical_url, content: "", rawSummary: "",
+              source_published_at: detail.source_published_at || link.source_published_at,
+              image_url: detail.image_url, author: detail.author || null, source_url: url,
+            })
+          } catch (e) {
+            items.push({ ...link, content: "", rawSummary: "", guid: link.canonical_url, source_url: url, fetch_error: e.message })
+          }
         } else {
           try {
             const detailRes = await fetchWithRetry(link.url, fetchOptions)

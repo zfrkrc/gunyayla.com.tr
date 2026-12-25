@@ -211,7 +211,7 @@ export async function processSource(sourceInput, deps = {}) {
               isLinkOnly,
               category: existingMeta.category || category,
               district: existingMeta.district || district,
-              imageUrl: null,
+              imageUrl: gate.imageAllowed && item.image_url ? item.image_url : null,
               excerpt: existingSummary ? truncateText(existingSummary, 280) : linkOnlyExcerpt(source.name),
               metaDescription: existingSummary ? truncateText(existingSummary, 180) : linkOnlyExcerpt(source.name),
             })
@@ -351,7 +351,7 @@ export async function processSource(sourceInput, deps = {}) {
               summary,
               district,
               category,
-              image_license: "none",
+              image_license: gate.imageAllowed && item.image_url ? (source.image_permission === "permitted" ? "source-permitted" : "source-thumbnail") : "none",
               review_status: isLinkOnly ? "auto-link-only" : "auto-published",
               publish_mode: mode,
               is_official: isOfficial,
@@ -369,7 +369,7 @@ export async function processSource(sourceInput, deps = {}) {
       }
 
       const imageUrl = gate.imageAllowed && item.image_url ? item.image_url : null
-      const imageLicense = imageUrl ? (source.image_permission === "permitted" ? "source-permitted" : "none") : "none"
+      const imageLicense = imageUrl ? (source.image_permission === "permitted" ? "source-permitted" : "source-thumbnail") : "none"
       const paragraphs = summary ? summary.split(/\n+/).map((s) => s.trim()).filter(Boolean) : []
       const excerpt = summary ? truncateText(summary, 280) : linkOnlyExcerpt(source.name)
 

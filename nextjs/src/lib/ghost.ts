@@ -88,14 +88,9 @@ function enrichPost(post: any) {
   post.category_name = CATEGORY_BY_SLUG[categorySlug]?.name || categoryTag?.name || (CATEGORIES.find((c) => c.slug === categorySlug)?.name) || "Yozgat Gündem"
   post.related_sources = meta.related_sources || []
   const autoPost = tagSlugs.includes("otomatik")
-  let imageLicense = meta.image_license || (autoPost ? "unverified-archive" : "site-owned")
-  if (imageLicense === "unverified-archive" && post.feature_image) {
-    const imageHost = hostOf(post.feature_image)
-    const ownHosts = new Set([hostOf("https://" + DOMAIN), hostOf("https://" + (process.env.MINIO_PUBLIC_URL || "https://" + DOMAIN + "/uploads"))])
-    if (!post.feature_image.startsWith("/") && !ownHosts.has(imageHost)) {
-      post.feature_image = null
-      post.image_blocked_unverified = true
-    }
+  const imageLicense = meta.image_license || (autoPost ? "source-thumbnail" : "site-owned")
+  if (post.feature_image && (/(?:ataturk|logo|loading|favicon|placeholder|sprite|header_menu|cimer|warning_bar|ie8-panel)/i.test(post.feature_image) || /\.svg(?:\?|$)/i.test(post.feature_image))) {
+    post.feature_image = null
   }
   post.image_license = imageLicense
   post.review_status = meta.review_status || (isLinkOnly ? "auto-link-only" : "published")
@@ -204,8 +199,56 @@ export async function getPostsByDistrict(districtSlug: string, page = 1, limit =
   return getPostsByTagPaginated(districtSlug, page, limit)
 }
 
+const CATEGORY_KEYWORDS: Record<string, string[]> = {
+  gundem: ["Yozgat", "Vali", "gündem"],
+  ilceler: ["Sorgun", "Sarıkaya", "Yerköy", "Çekerek", "Akdağmadeni", "Boğazlıyan", "Aydıncık", "Çandır", "Çayıralan", "Kadışehri", "Saraykent", "Şefaatli", "Yenifakılı"],
+  koy: ["köy", "köyü", "muhtar", "Günyayla"],
+  "belediye-hizmetleri": ["belediye", "meclis", "ihale", "imar", "zabıta", "itfaiye"],
+  "tarim-hayvancilik": ["tarım", "hayvancılık", "çiftçi", "hasat", "destekleme", "ipard"],
+  egitim: ["okul", "öğrenci", "öğretmen", "üniversite", "sınav", "eğitim"],
+  saglik: ["hastane", "sağlık", "doktor", "hasta", "aşı", "tedavi"],
+  ekonomi: ["asgari ücret", "dolar", "euro", "altın", "zam", "esnaf", "vergi", "fiyat", "borsa"],
+  "is-ilanlari": ["personel alımı", "sözleşmeli", "işçi alımı", "kura", "ilan", "başvuru", "istihdam"],
+  spor: ["spor", "futbol", "basketbol", "voleybol", "maç", "turnuva", "şampiyon", "güreş", "yüzme"],
+  "kultur-sanat": ["tiyatro", "sergi", "festival", "konser", "kültür", "sanat", "müze", "sinema", "şiir"],
+  ulasim: ["ulaşım", "trafik", "otobüs", "karayolu", "asfalt", "yol çalışması", "kavşak"],
+  "hava-durumu": ["hava durumu", "yağış", "sıcaklık", "meteoroloji", "kar yağışı", "fırtına"],
+  "elektrik-su-kesintileri": ["elektrik kesintisi", "su kesintisi", "kesinti", "çedaş", "planlı bakım"],
+  "resmi-duyurular": ["duyuru", "valilik", "kaymakamlık", "tebliğ", "genelge", "resmî gazete"],
+  "afet-acil-durum": ["deprem", "sel", "su baskını", "yangın", "afad", "acil durum", "heyelan", "kurtarma"],
+}
+
+const CATEGORY_TAG_ALIASES: Record<string, string[]> = {
+  gundem: ["gundem", "news"],
+  ilceler: ["ilceler"],
+  koy: ["koy", "köy"],
+  "belediye-hizmetleri": ["belediye-hizmetleri"],
+  "tarim-hayvancilik": ["tarim-hayvancilik", "tarim"],
+  egitim: ["egitim", "eğitim"],
+  saglik: ["saglik", "sağlık"],
+  ekonomi: ["ekonomi"],
+  "is-ilanlari": ["is-ilanlari", "ilan"],
+  spor: ["spor"],
+  "kultur-sanat": ["kultur-sanat", "kultur", "kültür", "sanat"],
+  ulasim: ["ulasim"],
+  "hava-durumu": ["hava-durumu", "hava"],
+  "elektrik-su-kesintileri": ["elektrik-su-kesintileri"],
+  "resmi-duyurular": ["resmi-duyurular", "duyuru"],
+  "afet-acil-durum": ["afet-acil-durum", "afet"],
+}
+
 export async function getPostsByCategory(categorySlug: string, page = 1, limit = 20) {
-  return getPostsByTagPaginated(categorySlug, page, limit)
+  const direct = await getPostsByTagPaginated(categorySlug, 1, Math.max(limit, 24))
+  const aliases = (CATEGORY_TAG_ALIASES[categorySlug] || []).filter((a) => a !== categorySlug)
+  const aliasResults = await Promise.all(aliases.map((a) => getPostsByTagPaginated(a, 1, 12).then((r) => r.posts).catch(() => [])))
+  const keywords = (CATEGORY_KEYWORDS[categorySlug] || []).slice(0, 5)
+  const keywordResults = await Promise.all(keywords.map((k) => searchPosts(k, 12).catch(() => [])))
+  const byId = new Map<string, any>()
+  for (const p of [...direct.posts, ...aliasResults.flat(), ...keywordResults.flat()]) {
+    if (p?.id && !byId.has(p.id)) byId.set(p.id, p)
+  }
+  const posts = [...byId.values()].sort((a, b) => Date.parse(b.first_published_at || b.published_at || 0) - Date.parse(a.first_published_at || a.published_at || 0))
+  return { posts: posts.slice(0, limit), meta: direct.meta }
 }
 
 // --- Ghost Admin API JWT token ---
